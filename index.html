@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test de Personalidad en Gestión Documental | Coach Camilo Gallego</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #FAFAFA;
+  color: #2D2D2D;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.header {
+  background: linear-gradient(135deg, #6C5B9E, #8B7BBA);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 32px 24px 28px;
+  border-radius: 20px 20px 0 0;
+  position: relative;
+}
+
+.header .icon { font-size: 2.4rem; margin-bottom: 4px; }
+
+.header h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.4;
+}
+
+.header .coach {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 0 0 20px 20px;
+  padding: 28px 28px 32px;
+  box-shadow: 0 4px 24px rgba(108,91,158,0.08);
+  margin-bottom: 24px;
+}
+
+.instructions {
+  background: #FDF6E3;
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  border-left: 4px solid #E8C547;
+}
+
+.instructions h3 {
+  font-size: 1rem;
+  color: #6C5B9E;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.instructions ul {
+  list-style: none;
+  padding: 0;
+}
+
+.instructions li {
+  padding: 6px 0;
+  font-size: 0.9rem;
+  color: #4A4A4A;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.instructions li::before {
+  content: '✦';
+  color: #E8C547;
+  font-size: 0.7rem;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: #6C5B9E;
+  color: #FFFFFF;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  background: #5B4A8A;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(108,91,158,0.25);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: #6C5B9E;
+  border: 2px solid #A99BC6;
+}
+
+.btn-secondary:hover {
+  background: #E8E3F2;
+  border-color: #6C5B9E;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #6C5B9E;
+  border: 2px solid #E8C547;
+}
+
+.btn-outline:hover {
+  background: #FDF6E3;
+}
+
+.progress-wrap {
+  margin-bottom: 20px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: #6B7280;
+  font-weight: 500;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #E8E3F2;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #E8C547, #D4A923);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.question-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 16px rgba(108,91,158,0.06);
+  border: 1px solid #E8E3F2;
+}
+
+.question-num {
+  display: inline-block;
+  background: #6C5B9E;
+  color: #FFFFFF;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.question-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2D2D2D;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.options { display: flex; flex-direction: column; gap: 10px; }
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 2px solid #E8E3F2;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #FFFFFF;
+}
+
+.option:hover {
+  border-color: #A99BC6;
+  background: #FAFAFE;
+}
+
+.option.selected {
+  border-color: #6C5B9E;
+  background: #E8E3F2;
+  box-shadow: 0 0 0 3px rgba(108,91,158,0.1);
+}
+
+.option-radio {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #C4C4C4;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  transition: all 0.2s ease;
+}
+
+.option.selected .option-radio {
+  border-color: #6C5B9E;
+  background: #6C5B9E;
+}
+
+.option.selected .option-radio::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+.option-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6C5B9E;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.option-text {
+  font-size: 0.9rem;
+  color: #4A4A4A;
+  line-height: 1.5;
+}
+
+.nav-btns {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.nav-btns .btn { flex: 1; }
+
+.result-banner {
+  background: linear-gradient(135deg, #6C5B9E, #A99BC6);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 28px 20px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  animation: popIn 0.5s ease;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.result-banner .big-emoji { font-size: 2.8rem; display: block; margin-bottom: 4px; }
+
+.result-banner h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.result-banner .subtitle {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.score-box {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 22px 24px;
+  text-align: center;
+  box-shadow: 0 2px 16px rgba(108,91,158,0.06);
+  border: 2px solid #E8E3F2;
+  margin-bottom: 16px;
+}
+
+.score-box .big-score {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: #6C5B9E;
+  line-height: 1;
+}
+
+.score-box .score-label {
+  font-size: 0.9rem;
+  color: #6B7280;
+  margin-top: 4px;
+}
+
+.score-box .profile-name {
+  display: inline-block;
+  background: #E8C547;
+  color: #2D2D2D;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.dimension-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 12px rgba(108,91,158,0.04);
+  border: 1px solid #F0EBF7;
+}
+
+.dimension-card h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #2D2D2D;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dimension-card .dim-score {
+  font-size: 0.85rem;
+  color: #6C5B9E;
+  font-weight: 700;
+}
+
+.dimension-bar {
+  height: 6px;
+  background: #F0EBF7;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 8px 0 10px;
+}
+
+.dimension-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.6s ease;
+}
+
+.dimension-card .tip {
+  font-size: 0.82rem;
+  color: #6B7280;
+  line-height: 1.5;
+  padding: 8px 12px;
+  background: #FAFAFA;
+  border-radius: 10px;
+  margin-top: 4px;
+}
+
+.answers-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.answer-dot {
+  text-align: center;
+  padding: 8px 2px;
+  background: #E8E3F2;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.answer-dot span { font-weight: 400; font-size: 0.7rem; color: #6B7280; }
+
+.coach-msg {
+  background: #FDF6E3;
+  border-radius: 16px;
+  padding: 22px;
+  border-left: 4px solid #E8C547;
+  margin-bottom: 16px;
+}
+
+.coach-msg .coach-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #E8C547;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.coach-msg p {
+  font-size: 0.95rem;
+  color: #4A4A4A;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.stars-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.star-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid #E8E3F2;
+  background: #FFFFFF;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #6C5B9E;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.star-btn .star-icon { font-size: 1.2rem; line-height: 1; }
+
+.star-btn .star-num { font-size: 0.7rem; font-weight: 600; }
+
+.star-btn:hover {
+  border-color: #E8C547;
+  background: #FDF6E3;
+}
+
+.star-btn.selected {
+  border-color: #E8C547;
+  background: #E8C547;
+  color: #FFFFFF;
+}
+
+.q10-banner {
+  background: linear-gradient(135deg, #6C5B9E, #8B7BBA);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 20px 18px;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(108,91,158,0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(108,91,158,0); }
+}
+
+.q10-banner .banner-icon { font-size: 2rem; display: block; margin-bottom: 4px; }
+
+.q10-banner h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.q10-banner p {
+  font-size: 0.85rem;
+  opacity: 0.95;
+  line-height: 1.5;
+}
+
+.selfeval-block {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 22px;
+  text-align: center;
+  border: 2px solid #E8E3F2;
+  margin-bottom: 16px;
+}
+
+.selfeval-block .my-note {
+  font-size: 4rem;
+  font-weight: 800;
+  color: #E8C547;
+  line-height: 1;
+}
+
+.selfeval-block .out-of {
+  font-size: 1rem;
+  color: #6B7280;
+}
+
+.thanks-footer {
+  text-align: center;
+  padding: 20px 0 8px;
+  color: #6B7280;
+  font-size: 0.85rem;
+}
+
+.thanks-footer .heart {
+  color: #6C5B9E;
+}
+
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6C5B9E;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.divider {
+  height: 1px;
+  background: #E8E3F2;
+  margin: 18px 0;
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 520px) {
+  .container { padding: 0; }
+  body { padding: 10px; }
+  .header { padding: 22px 16px 20px; border-radius: 16px 16px 0 0; }
+  .header h1 { font-size: 1.15rem; }
+  .card { padding: 20px 16px; border-radius: 0 0 16px 16px; }
+  .question-text { font-size: 1rem; }
+  .answers-grid { grid-template-columns: repeat(5, 1fr); }
+  .star-btn { width: 48px; height: 48px; font-size: 1rem; }
+  .score-box .big-score { font-size: 2.6rem; }
+  .nav-btns { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="icon">📋</div>
+    <h1>Test de Personalidad en<br>Gestión Documental</h1>
+    <div class="coach">Coach Camilo Gallego</div>
+  </div>
+
+  <div class="card" id="screen-welcome">
+    <div class="instructions">
+      <h3>Instrucciones</h3>
+      <ul>
+        <li>Responderás 10 preguntas sobre tus hábitos con documentos físicos y digitales en el estudio y el trabajo.</li>
+        <li>Cada pregunta tiene 3 opciones (A, B, C). Selecciona la que más te identifique.</li>
+        <li>No hay límite de tiempo. Responde con sinceridad.</li>
+        <li>Una respuesta espontánea suele ser la más acertada.</li>
+        <li>Al finalizar obtendrás tu perfil, puntaje por dimensiones y consejos personalizados.</li>
+        <li>Al finalizar el test encontrarás una <strong>autoevaluación</strong> (pregunta 11) donde te pondrás tu propia nota del 1 al 5.</li>
+      </ul>
+    </div>
+    <button class="btn btn-primary" onclick="startTest()">COMENZAR TEST</button>
+  </div>
+
+  <div class="card hidden" id="screen-test">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="progress-label">Pregunta 1 de 10</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="question-card">
+      <div class="question-num" id="q-num">Pregunta 1</div>
+      <div class="question-text" id="q-text"></div>
+      <div class="options" id="q-options"></div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn btn-secondary hidden" id="btn-prev" onclick="prevQuestion()">← Anterior</button>
+      <button class="btn btn-primary hidden" id="btn-next" onclick="nextQuestion()">Siguiente →</button>
+      <button class="btn btn-primary hidden" id="btn-results" onclick="showResults()">VER RESULTADOS</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="screen-results">
+    <div class="result-banner">
+      <span class="big-emoji" id="result-emoji"></span>
+      <h2>¡Test completado!</h2>
+      <div class="subtitle">Estos son tus resultados</div>
+    </div>
+    <div class="score-box" id="score-box"></div>
+    <div class="section-title">Desglose por dimensiones</div>
+    <div id="dimensions-container"></div>
+    <div class="divider"></div>
+    <div class="section-title">Tus respuestas</div>
+    <div class="answers-grid" id="answers-grid"></div>
+    <div class="divider"></div>
+    <div class="coach-msg">
+      <div class="coach-label">Consejo de tu Coach Camilo Gallego</div>
+      <p id="coach-global-msg"></p>
+    </div>
+    <button class="btn btn-primary" onclick="showSelfEval()" style="margin-top:8px">CONTINUAR A AUTOEVALUACIÓN →</button>
+  </div>
+
+  <div class="card hidden" id="screen-selfeval">
+    <div class="section-title">Autoevaluación · Pregunta 11</div>
+    <div class="question-card">
+      <div class="question-num">Independiente</div>
+      <div class="question-text">En una escala del 1 al 5, ¿qué nota te pones en tu gestión documental actual?</div>
+      <p style="font-size:0.82rem;color:#6B7280;margin-bottom:4px;text-align:center">
+        1 = Muy deficiente &nbsp;|&nbsp; 3 = Aceptable &nbsp;|&nbsp; 5 = Excelente
+      </p>
+      <div class="stars-row">
+        <button class="star-btn" onclick="setSelfEval(1)" id="star-1">
+          <span class="star-icon">⭐</span><span class="star-num">1</span>
+        </button>
+        <button class="star-btn" onclick="setSelfEval(2)" id="star-2">
+          <span class="star-icon">⭐</span><span class="star-num">2</span>
+        </button>
+        <button class="star-btn" onclick="setSelfEval(3)" id="star-3">
+          <span class="star-icon">⭐</span><span class="star-num">3</span>
+        </button>
+        <button class="star-btn" onclick="setSelfEval(4)" id="star-4">
+          <span class="star-icon">⭐</span><span class="star-num">4</span>
+        </button>
+        <button class="star-btn" onclick="setSelfEval(5)" id="star-5">
+          <span class="star-icon">⭐</span><span class="star-num">5</span>
+        </button>
+      </div>
+      <p id="selfeval-chosen" style="text-align:center;font-weight:600;color:#6C5B9E;min-height:22px;font-size:0.9rem"></p>
+    </div>
+    <button class="btn btn-primary hidden" id="btn-final" onclick="showFinal()" style="margin-top:16px">VER MI NOTA FINAL</button>
+  </div>
+
+  <div class="card hidden" id="screen-final">
+    <div class="result-banner" style="background:linear-gradient(135deg,#6C5B9E,#E8C547);">
+      <span class="big-emoji">🎉</span>
+      <h2>¡FELICITACIONES!</h2>
+      <div class="subtitle">Has completado todo el test</div>
+    </div>
+    <div class="q10-banner">
+      <span class="banner-icon">📸</span>
+      <h3>¡IMPORTANTE!</h3>
+      <p>Toma un pantallazo de esta pantalla con tu autoevaluación y súbelo al <strong>Q10</strong></p>
+    </div>
+    <div class="selfeval-block">
+      <p style="font-size:0.85rem;color:#6B7280;margin-bottom:4px;">Tu autoevaluación</p>
+      <div class="my-note" id="final-note">-</div>
+      <p class="out-of">de 5</p>
+      <div id="selfeval-stars-display" style="margin-top:8px;font-size:1.6rem;"></div>
+    </div>
+    <div class="coach-msg">
+      <div class="coach-label">Coach Camilo Gallego te dice</div>
+      <p id="coach-final-msg"></p>
+    </div>
+    <div class="thanks-footer">
+      <p>Gracias por haber resuelto el test <span class="heart">💜</span></p>
+      <p style="margin-top:4px">Coach Camilo Gallego</p>
+    </div>
+    <button class="btn btn-outline" onclick="restartTest()" style="width:100%;margin-top:12px">REINICIAR TEST</button>
+  </div>
+
+</div>
+
+<script>
+var questions = [
+  {
+    dim: 'organizacion_fisica',
+    text: 'Ante varios proyectos activos simultáneamente, ¿cómo describes tu espacio físico de trabajo (escritorio, estanterías, mochila)?',
+    options: [
+      { label: 'A', text: 'Tu espacio refleja cada proyecto en curso: sabes exactamente dónde está cada cosa, el "desorden temporal" tiene una lógica funcional solo visible para ti.' },
+      { label: 'B', text: 'Intentas mantener orden pero se desborda progresivamente: empiezas organizado y hacia el final del semestre todo se mezcla, aunque logras rescatar lo esencial.' },
+      { label: 'C', text: 'El caos se apodera del espacio y confías más en tu memoria o en la urgencia del momento para encontrar las cosas.' }
+    ]
+  },
+  {
+    dim: 'organizacion_fisica',
+    text: '¿Qué emoción te genera deshacerte de documentos que ya cumplieron su propósito (guías viejas, borradores, fotocopias de años anteriores)?',
+    options: [
+      { label: 'A', text: 'Tranquilidad: soltar lo innecesario libera espacio mental y físico. Conservas solo lo que tiene valor futuro claro.' },
+      { label: 'B', text: 'Duda y ambivalencia: "¿y si lo necesito después?". Conservas más de lo que usas y cada cierto tiempo haces limpiezas impulsivas por agobio.' },
+      { label: 'C', text: 'Apego o ansiedad: cada papel representa un esfuerzo que no quieres "desperdiciar". Prefieres acumular antes que arriesgarte a necesitarlo y no tenerlo.' }
+    ]
+  },
+  {
+    dim: 'organizacion_digital',
+    text: 'Bajo presión (entregas inminentes, exámenes), ¿cómo guardas tus archivos digitales?',
+    options: [
+      { label: 'A', text: 'Incluso en modo crisis mantienes un mínimo de orden: nombras y ubicas bien los archivos porque sabes que el atajo de hoy es el problema de mañana.' },
+      { label: 'B', text: 'Bajas tus estándares: guardas en el escritorio o con nombres genéricos "para ordenar después", y ese "después" a veces nunca llega.' },
+      { label: 'C', text: 'El estrés anula todo tu sistema: guardas donde caiga, confiando en que el buscador del sistema o el historial de archivos recientes te rescatará.' }
+    ]
+  },
+  {
+    dim: 'organizacion_digital',
+    text: '¿Cómo percibes el "desorden digital" (múltiples versiones del mismo archivo, carpetas inconsistentes, archivos huérfanos en el escritorio)?',
+    options: [
+      { label: 'A', text: 'Te genera incomodidad real que necesitas resolver pronto. Sientes que el desorden digital afecta tu claridad mental y dedicas tiempo activo a mantener un ecosistema limpio.' },
+      { label: 'B', text: 'Eres consciente pero no lo suficiente para priorizarlo. Haces limpiezas grandes solo cuando el problema ya es evidente (falta de espacio, no encuentras algo importante).' },
+      { label: 'C', text: 'No te afecta significativamente. Te has adaptado al caos digital con estrategias alternativas (buscador, accesos directos, memoria visual). "Mientras funcione..."' }
+    ]
+  },
+  {
+    dim: 'eliminacion',
+    text: 'Al terminar un proyecto grande (tesis, trabajo final, informe), ¿qué sucede con los archivos intermedios del proceso (borradores, capturas, PDFs de referencia, notas sueltas)?',
+    options: [
+      { label: 'A', text: 'Haces curaduría consciente: archivas la versión final y algunas versiones clave, guardas referencias importantes y eliminas lo redundante. Dejas un rastro navegable de tu proceso.' },
+      { label: 'B', text: 'Guardas todo en una carpeta genérica "por si acaso", sin discriminar. El volumen hace difícil encontrar versiones específicas, pero "está todo ahí".' },
+      { label: 'C', text: 'Lo dejas tal cual quedó, disperso entre descargas, escritorio y temporales. No hay ritual de cierre: el proyecto "termina" y sus archivos quedan como sedimentos digitales.' }
+    ]
+  },
+  {
+    dim: 'eliminacion',
+    text: 'En tus canales de comunicación (correo, WhatsApp, Telegram, Classroom, Moodle, Teams), ¿qué relación tienes con los archivos que recibes?',
+    options: [
+      { label: 'A', text: 'Descargas y clasificas lo importante en tu sistema de carpetas, eliminas lo irrelevante, y mantienes una bandeja que refleja solo lo pendiente o relevante.' },
+      { label: 'B', text: 'Guardas cosas importantes cuando te acuerdas, pero la mayoría se acumula. Cada cierto tiempo dedicas una tarde a "limpiar el correo" o la galería del celular.' },
+      { label: 'C', text: 'Tu bandeja tiene miles de correos sin leer, tus chats están saturados de archivos que nunca descargaste, y dependes exclusivamente del buscador para encontrar algo.' }
+    ]
+  },
+  {
+    dim: 'respaldo',
+    text: '¿Cómo te hace sentir la posibilidad de perder todos tus archivos (daño del PC, robo, pérdida del celular)?',
+    options: [
+      { label: 'A', text: 'Tranquilidad: tienes un sistema de respaldo casi automático. Sería un contratiempo, no una catástrofe.' },
+      { label: 'B', text: 'Preocupación mezclada con culpa: sabes que deberías respaldar mejor, has tenido sustos antes, pero no has logrado establecer el hábito de forma consistente. Tomas medidas reactivas más que preventivas.' },
+      { label: 'C', text: 'Prefieres no pensarlo: asumes que no te pasará, o que si pasa "ya verás cómo lo resuelves". La idea te genera ansiedad pero no lo suficiente para cambiar tus hábitos.' }
+    ]
+  },
+  {
+    dim: 'respaldo',
+    text: 'En trabajos colaborativos, ¿cómo manejas la incertidumbre de que alguien pueda sobrescribir o borrar tu trabajo sin querer?',
+    options: [
+      { label: 'A', text: 'Usas herramientas con historial de versiones (Google Docs, OneDrive, GitHub), guardas copias locales periódicas, y aseguras que siempre haya forma de volver atrás.' },
+      { label: 'B', text: 'Confías en el grupo pero guardas alguna copia manual antes de hitos importantes. No tienes sistema fijo, pero tomas precauciones puntuales.' },
+      { label: 'C', text: 'No lo anticipas: el archivo compartido es "el archivo" y punto. Si se pierde o daña, es un problema colectivo, no algo que hayas prevenido individualmente.' }
+    ]
+  },
+  {
+    dim: 'clasificacion',
+    text: 'Cuando descubres un recurso valioso (artículo, PDF, video, enlace), ¿cómo aseguras que puedas encontrarlo y usarlo semanas o meses después?',
+    options: [
+      { label: 'A', text: 'Tienes un sistema de captura y clasificación (carpetas temáticas, gestor de referencias como Zotero/Mendeley, app de notas con etiquetas) que te permite recuperarlo en segundos.' },
+      { label: 'B', text: 'Guardas de forma dispersa: a veces en marcadores del navegador, a veces en una carpeta "Para leer después", a veces en notas del celular. El sistema funciona parcialmente.' },
+      { label: 'C', text: 'Dependes de tu memoria o de "volver a buscar en Google": confías en que si era realmente importante, lo encontrarás de nuevo o recordarás las palabras clave.' }
+    ]
+  },
+  {
+    dim: 'clasificacion',
+    text: '¿Cómo describirías la relación entre tu estado mental (estrés, claridad, motivación) y el estado de tus documentos (orden, caos, acumulación)?',
+    options: [
+      { label: 'A', text: 'Eres muy consciente de que el orden documental afecta tu bienestar. Cuando todo está organizado sientes control y enfoque; cuando te dispersas, tu sistema se resiente. Trabajas activamente ese equilibrio como hábito de autocuidado académico.' },
+      { label: 'B', text: 'Reconoces que hay relación pero no siempre actúas en consecuencia: en épocas de estrés el orden es lo primero que sacrificas, y luego cuesta retomar el control. Es un ciclo que identificas pero no has estabilizado.' },
+      { label: 'C', text: 'No le has prestado atención a esa conexión. Ves la organización documental como un tema puramente técnico/logístico, no como algo vinculado a tu estado emocional o salud mental.' }
+    ]
+  }
+];
+
+var dimensionNames = {
+  organizacion_fisica: 'Organización física',
+  organizacion_digital: 'Organización digital',
+  eliminacion: 'Eliminación y depuración',
+  respaldo: 'Respaldo y seguridad',
+  clasificacion: 'Clasificación y búsqueda'
+};
+
+var tips = {
+  organizacion_fisica: {
+    high: 'Tienes un excelente manejo del espacio físico. Tu sistema te permite tener control visual y funcional de tus documentos. <br><br><strong>Para fortalecer aún más:</strong> prueba etiquetas con código de colores por nivel de urgencia o materia.',
+    mid: 'Mantienes un nivel aceptable pero con altibajos. <br><br><strong>Consejo:</strong> dedica 5 minutos al final del día a reorganizar tu espacio físico. El orden diario evita el caos semestral. Una carpeta clasificadora por materia es tu mejor aliada.',
+    low: 'El desorden físico impacta tu productividad más de lo que crees. <br><br><strong>Consejo:</strong> empieza con una sola carpeta clasificadora por materia. La clave es crear UN hábito a la vez. Ordena tu espacio antes de cada sesión de estudio durante solo 3 minutos.'
+  },
+  organizacion_digital: {
+    high: 'Tu ecosistema digital es sólido y coherente. Mantienes una estructura lógica incluso bajo presión. <br><br><strong>Para fortalecer aún más:</strong> automatiza tareas repetitivas con herramientas como Power Automate o atajos, y explora gestores de referencias como Zotero.',
+    mid: 'Tu sistema digital funciona parcialmente. <br><br><strong>Consejo:</strong> crea una plantilla de carpetas para cada semestre (Semestre > Materia > Clases, Proyectos, Referencias) y replícala siempre. La consistencia es más importante que la perfección.',
+    low: 'Tu computador refleja estrés acumulado. <br><br><strong>Consejo:</strong> mueve TODO del escritorio a una carpeta "Archivar_Abril2026" hoy mismo. Luego dedica 15 minutos diarios a clasificar. Un escritorio limpio equivale a una mente clara.'
+  },
+  eliminacion: {
+    high: 'Practicas una curaduría documental admirable. Sabes que eliminar no es perder, es hacer espacio para lo nuevo. <br><br><strong>Para fortalecer aún más:</strong> programa una revisión trimestral en tu calendario para mantener el hábito blindado.',
+    mid: 'Tiendes a acumular más de lo necesario. <br><br><strong>Consejo:</strong> aplica la regla de los 2 años: si no has usado un documento en 2 años, probablemente nunca lo harás. Usa una carpeta "Revisar antes de eliminar" como paso intermedio para ganar seguridad.',
+    low: 'Tu acumulación documental puede estar generándote ansiedad silenciosa. <br><br><strong>Consejo:</strong> empieza eliminando archivos duplicados con herramientas como Duplicate Cleaner. Eliminar lo repetido es el primer paso más fácil y de mayor impacto inmediato.'
+  },
+  respaldo: {
+    high: 'Tu sistema de respaldo es robusto. Eres consciente del valor de tu trabajo y tomas medidas preventivas. <br><br><strong>Para fortalecer aún más:</strong> revisa tus copias de seguridad cada 3 meses para asegurar que funcionan. Un backup que no se prueba no es un backup real.',
+    mid: 'Tomas precauciones pero de forma reactiva. <br><br><strong>Consejo:</strong> configura Google Drive, OneDrive o iCloud para que sincronice automáticamente tus carpetas de trabajo. La mejor copia de seguridad es la que no depende de que te acuerdes de hacerla.',
+    low: 'Estás a un accidente de perderlo todo. <br><br><strong>Consejo:</strong> HOY MISMO sube tus 3 documentos más importantes a Google Drive o envíatelos por correo. Mañana otros 3. Pequeñas victorias construyen el hábito de respaldo.'
+  },
+  clasificacion: {
+    high: 'Tienes un sistema de clasificación que te permite recuperar información rápidamente. Eso multiplica tu productividad. <br><br><strong>Para fortalecer aún más:</strong> explora gestores de referencias como Zotero o Mendeley si aún no los usas. Son tu siguiente nivel de eficiencia.',
+    mid: 'Encuentras lo que buscas pero con fricción. <br><br><strong>Consejo:</strong> adopta una convención de nombres estandarizada: [TIPO]_[MATERIA]_[TEMA]_[VERSIÓN]. Ej: Informe_Bioquimica_Proteinas_v3.pdf. La consistencia en nombres reduce drásticamente el tiempo de búsqueda.',
+    low: 'Depender de la memoria o del buscador te está costando tiempo y energía. <br><br><strong>Consejo:</strong> crea solo 3 carpetas principales hoy: Académico, Personal, Profesional. Clasificar en 3 opciones es mentalmente fácil y ya mejora drásticamente tu sistema.'
+  }
+};
+
+var profileMessages = {
+  master: {
+    emoji: '🏆',
+    name: 'Maestro de la Gestión Documental',
+    global: 'Eres un ejemplo de gestión documental. Tus hábitos te permiten enfocarte en lo importante y reducir el estrés académico. Sigue perfeccionando tu sistema con las recomendaciones por dimensión.',
+    coach: 'Tu disciplina es admirable. Recuerda que liderar con el ejemplo inspira a tus compañeros. Sigue brillando.'
+  },
+  organizer: {
+    emoji: '📈',
+    name: 'Organizador en Desarrollo',
+    global: 'Vas por buen camino. Tienes conciencia de la importancia del orden documental pero aún hay dimensiones donde puedes crecer. Enfócate en las áreas con puntaje más bajo y verás mejoras notables en tu productividad.',
+    coach: 'Estás más cerca de lo que crees. La constancia es tu aliada; cada pequeño hábito suma. Confío en tu proceso.'
+  },
+  explorer: {
+    emoji: '🌱',
+    name: 'Explorador Documental',
+    global: 'Estás en una etapa de descubrimiento y crecimiento. La buena noticia es que pequeños cambios generan grandes resultados. Toma las recomendaciones una por una, sin prisa. La gestión documental es un músculo que se entrena.',
+    coach: 'Todo maestro fue primero un aprendiz. Hoy diste el primer paso al hacer este test. Celebra eso y avanza un hábito a la vez. ¡Tú puedes!'
+  }
+};
+
+var scoreMap = { 'A': 3, 'B': 2, 'C': 1 };
+var answers = [];
+var currentQ = 0;
+var totalScore = 0;
+var dimScores = {};
+var selfEval = null;
+
+function showScreen(id) {
+  ['screen-welcome', 'screen-test', 'screen-results', 'screen-selfeval', 'screen-final'].forEach(function(s) {
+    document.getElementById(s).classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startTest() {
+  answers = new Array(10).fill(null);
+  currentQ = 0;
+  totalScore = 0;
+  dimScores = {};
+  selfEval = null;
+  showScreen('screen-test');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  var q = questions[currentQ];
+  document.getElementById('q-num').textContent = 'Pregunta ' + (currentQ + 1);
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('progress-label').textContent = 'Pregunta ' + (currentQ + 1) + ' de 10';
+  document.getElementById('progress-percent').textContent = Math.round((currentQ) / 10 * 100) + '%';
+  document.getElementById('progress-fill').style.width = (currentQ / 10 * 100) + '%';
+
+  var optionsHtml = '';
+  for (var i = 0; i < q.options.length; i++) {
+    var opt = q.options[i];
+    var selClass = answers[currentQ] === opt.label ? ' selected' : '';
+    optionsHtml += '<div class="option' + selClass + '" onclick="selectAnswer(\'' + opt.label + '\', this)">';
+    optionsHtml += '<div class="option-radio"></div>';
+    optionsHtml += '<div><div class="option-label">Opción ' + opt.label + '</div>';
+    optionsHtml += '<div class="option-text">' + opt.text + '</div></div></div>';
+  }
+  document.getElementById('q-options').innerHTML = optionsHtml;
+
+  document.getElementById('btn-prev').classList.toggle('hidden', currentQ === 0);
+  document.getElementById('btn-next').classList.toggle('hidden', currentQ >= 9);
+  document.getElementById('btn-results').classList.toggle('hidden', currentQ !== 9);
+  document.getElementById('btn-results').disabled = answers[9] === null;
+
+  document.getElementById('progress-fill').style.width = ((currentQ + 1) / 10 * 100) + '%';
+  document.getElementById('progress-percent').textContent = Math.round((currentQ + 1) / 10 * 100) + '%';
+}
+
+function selectAnswer(label, el) {
+  answers[currentQ] = label;
+  var opts = document.querySelectorAll('#q-options .option');
+  for (var i = 0; i < opts.length; i++) opts[i].classList.remove('selected');
+  el.classList.add('selected');
+  if (currentQ === 9) document.getElementById('btn-results').disabled = false;
+}
+
+function nextQuestion() {
+  if (answers[currentQ] === null) return;
+  if (currentQ < 9) { currentQ++; renderQuestion(); }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); }
+}
+
+function calculateResults() {
+  totalScore = 0;
+  dimScores = {};
+  for (var i = 0; i < 10; i++) {
+    var pts = scoreMap[answers[i]] || 0;
+    totalScore += pts;
+    var dim = questions[i].dim;
+    if (!dimScores[dim]) dimScores[dim] = 0;
+    dimScores[dim] += pts;
+  }
+}
+
+function getProfile(total) {
+  if (total >= 25) return 'master';
+  if (total >= 18) return 'organizer';
+  return 'explorer';
+}
+
+function getDimLevel(score) {
+  if (score >= 5) return 'high';
+  if (score >= 3) return 'mid';
+  return 'low';
+}
+
+function showResults() {
+  calculateResults();
+  var profile = getProfile(totalScore);
+  var p = profileMessages[profile];
+
+  document.getElementById('result-emoji').textContent = p.emoji;
+  document.getElementById('score-box').innerHTML =
+    '<div class="big-score">' + totalScore + '<span style="font-size:1rem;color:#6B7280;font-weight:400">/30</span></div>' +
+    '<div class="score-label">Puntaje del test</div>' +
+    '<div class="profile-name">' + p.name + '</div>';
+
+  var dimsHtml = '';
+  var dimOrder = ['organizacion_fisica', 'organizacion_digital', 'eliminacion', 'respaldo', 'clasificacion'];
+  var dimColors = { high: '#4CAF50', mid: '#E8C547', low: '#E57373' };
+  for (var d = 0; d < dimOrder.length; d++) {
+    var dimKey = dimOrder[d];
+    var score = dimScores[dimKey] || 0;
+    var level = getDimLevel(score);
+    var pct = (score / 6 * 100);
+    dimsHtml += '<div class="dimension-card">';
+    dimsHtml += '<h4>' + dimensionNames[dimKey] + ' <span class="dim-score">' + score + '/6</span></h4>';
+    dimsHtml += '<div class="dimension-bar"><div class="dimension-fill" style="width:' + pct + '%;background:' + dimColors[level] + '"></div></div>';
+    dimsHtml += '<div class="tip">' + tips[dimKey][level] + '</div>';
+    dimsHtml += '</div>';
+  }
+  document.getElementById('dimensions-container').innerHTML = dimsHtml;
+
+  var answersHtml = '';
+  for (var i = 0; i < 10; i++) {
+    answersHtml += '<div class="answer-dot"><span>P' + (i + 1) + '</span><br>' + (answers[i] || '-') + '</div>';
+  }
+  document.getElementById('answers-grid').innerHTML = answersHtml;
+
+  document.getElementById('coach-global-msg').innerHTML = p.global;
+
+  showScreen('screen-results');
+}
+
+function showSelfEval() {
+  showScreen('screen-selfeval');
+  selfEval = null;
+  for (var i = 1; i <= 5; i++) document.getElementById('star-' + i).classList.remove('selected');
+  document.getElementById('selfeval-chosen').textContent = '';
+  document.getElementById('btn-final').classList.add('hidden');
+}
+
+function setSelfEval(val) {
+  selfEval = val;
+  for (var i = 1; i <= 5; i++) document.getElementById('star-' + i).classList.remove('selected');
+  document.getElementById('star-' + val).classList.add('selected');
+  var labels = ['', 'Muy deficiente', 'Por debajo del promedio', 'Aceptable', 'Por encima del promedio', 'Excelente'];
+  document.getElementById('selfeval-chosen').textContent = 'Seleccionaste: ' + val + ' - ' + labels[val];
+  document.getElementById('btn-final').classList.remove('hidden');
+}
+
+function showFinal() {
+  if (selfEval === null) return;
+  showScreen('screen-final');
+  document.getElementById('final-note').textContent = selfEval;
+
+  var starsHtml = '';
+  for (var i = 1; i <= 5; i++) {
+    starsHtml += '<span style="color:' + (i <= selfEval ? '#E8C547' : '#E0E0E0') + ';font-size:1.8rem;">★</span>';
+  }
+  document.getElementById('selfeval-stars-display').innerHTML = starsHtml;
+
+  var profile = getProfile(totalScore);
+  document.getElementById('coach-final-msg').textContent = profileMessages[profile].coach;
+}
+
+function restartTest() {
+  showScreen('screen-welcome');
+  answers = new Array(10).fill(null);
+  currentQ = 0;
+  totalScore = 0;
+  dimScores = {};
+  selfEval = null;
+  for (var i = 1; i <= 5; i++) {
+    var el = document.getElementById('star-' + i);
+    if (el) el.classList.remove('selected');
+  }
+  var sc = document.getElementById('selfeval-chosen');
+  if (sc) sc.textContent = '';
+  var bf = document.getElementById('btn-final');
+  if (bf) bf.classList.add('hidden');
+}
+</script>
+
+</body>
+</html>
